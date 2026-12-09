@@ -1712,16 +1712,21 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   tbody td:last-child{border-right:none}
   tbody tr:nth-child(even){background:#faf6f6}
   tbody tr:hover{background:#f5eded}
-  .legenda{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;border-top:2px solid #9E1B1B;padding-top:10px;margin-top:4px}
+  .legenda{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;border-top:2px solid #9E1B1B;padding-top:10px;margin-top:4px;break-inside:avoid;page-break-inside:avoid}
   .legenda-title{font-size:10px;font-weight:700;margin-bottom:6px;color:#9E1B1B;grid-column:1/-1}
-  .rodape-ass{display:flex;gap:14px;align-items:stretch;font-family:'Segoe UI',Arial,sans-serif;margin-top:22px;padding-top:4px}
-  .rodape-ass .assina{flex:0 0 42%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}
-  .rodape-ass .linha-ass{border-top:1px solid #333;margin-bottom:3px}
+  .pagewrap{width:100%;border-collapse:collapse}
+  .pagewrap>tbody>tr>td,.pagewrap>tfoot>tr>td{padding:0;border:none;vertical-align:top}
+  .pagewrap>tfoot{display:table-footer-group}
+  .rodape-cell{padding-top:12px}
+  .rodape-ass{display:flex;gap:14px;align-items:stretch;font-family:'Segoe UI',Arial,sans-serif;border-top:1px solid #eadada;padding-top:10px}
+  .rodape-ass .assina{flex:0 0 240px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}
+  .rodape-ass .linha-ass{width:230px;border-top:1px solid #333;margin-bottom:3px}
   .rodape-ass .nome-ass{font-size:10px;font-weight:700;color:#1a1a18;line-height:1.25}
   .rodape-ass .cpf-ass{font-size:9px;color:#555;line-height:1.25}
-  .rodape-ass .obs{flex:1;border:1px solid #d9c9c9;border-radius:6px;padding:5px 8px;min-height:46px;background:#fff}
+  .rodape-ass .obs{flex:0 0 340px;margin-left:auto;border:1px solid #d9c9c9;border-radius:6px;padding:5px 8px;min-height:46px;background:#fff}
   .rodape-ass .obs-tit{font-size:8px;color:#9E1B1B;text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px}
 </style></head><body>
+<table class="pagewrap"><tfoot><tr><td class="rodape-cell"><div class="rodape-ass"><div class="assina"><div class="linha-ass">&nbsp;</div><div class="nome-ass">Fernando Garcia Junior</div><div class="cpf-ass">CPF 395.157.948-03</div></div><div class="obs"><div class="obs-tit">Observações</div></div></div></td></tr></tfoot><tbody><tr><td>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
   <div>
     <h1>${tituloCapa ? tituloCapa : 'Análise de Viabilidade de Recompra — Lote Detalhado'}</h1>
@@ -1773,14 +1778,7 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   <div class="legenda-title">Legenda dos itens</div>
   ${legenda}
 </div>
-<div class="rodape-ass">
-  <div class="assina">
-    <div class="linha-ass">&nbsp;</div>
-    <div class="nome-ass">Fernando Garcia Junior</div>
-    <div class="cpf-ass">CPF 395.157.948-03</div>
-  </div>
-  <div class="obs"><div class="obs-tit">Observações</div></div>
-</div>
+</td></tr></tbody></table>
 <script>window.onload=()=>window.print()<\/script>
 </body></html>`;
 
