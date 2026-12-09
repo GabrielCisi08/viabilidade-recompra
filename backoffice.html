@@ -1695,7 +1695,7 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
 <title>Viabilidade em Lote — Detalhado</title>
 <style>
-  @page{size:A4 landscape;margin:10mm}
+  @page{size:A4 landscape;margin:10mm 10mm 30mm 10mm}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important}
   body{font-family:'Segoe UI',Arial,sans-serif;padding:14px;color:#2b2b2b;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
   @media print{
@@ -1714,6 +1714,13 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   tbody tr:hover{background:#f5eded}
   .legenda{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;border-top:2px solid #9E1B1B;padding-top:10px;margin-top:4px}
   .legenda-title{font-size:10px;font-weight:700;margin-bottom:6px;color:#9E1B1B;grid-column:1/-1}
+  .rodape-ass{position:fixed;bottom:4mm;left:10mm;right:10mm;display:flex;gap:14px;align-items:stretch;font-family:'Segoe UI',Arial,sans-serif}
+  .rodape-ass .assina{flex:0 0 42%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}
+  .rodape-ass .linha-ass{border-top:1px solid #333;margin-bottom:3px}
+  .rodape-ass .nome-ass{font-size:10px;font-weight:700;color:#1a1a18;line-height:1.25}
+  .rodape-ass .cpf-ass{font-size:9px;color:#555;line-height:1.25}
+  .rodape-ass .obs{flex:1;border:1px solid #d9c9c9;border-radius:6px;padding:5px 8px;min-height:46px;background:#fff}
+  .rodape-ass .obs-tit{font-size:8px;color:#9E1B1B;text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:2px}
 </style></head><body>
 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
   <div>
@@ -1765,6 +1772,14 @@ function exportarLotePDF(linhasCustom, tituloCapa){
 <div class="legenda">
   <div class="legenda-title">Legenda dos itens</div>
   ${legenda}
+</div>
+<div class="rodape-ass">
+  <div class="assina">
+    <div class="linha-ass">&nbsp;</div>
+    <div class="nome-ass">Fernando Garcia Junior</div>
+    <div class="cpf-ass">CPF 395.157.948-03</div>
+  </div>
+  <div class="obs"><div class="obs-tit">Observações</div></div>
 </div>
 <script>window.onload=()=>window.print()<\/script>
 </body></html>`;
