@@ -1695,7 +1695,7 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
 <title>Viabilidade em Lote — Detalhado</title>
 <style>
-  @page{size:A4 landscape;margin:10mm 10mm 30mm 10mm}
+  @page{size:A4 landscape;margin:10mm}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important}
   body{font-family:'Segoe UI',Arial,sans-serif;padding:14px;color:#2b2b2b;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
   @media print{
@@ -1714,7 +1714,7 @@ function exportarLotePDF(linhasCustom, tituloCapa){
   tbody tr:hover{background:#f5eded}
   .legenda{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;border-top:2px solid #9E1B1B;padding-top:10px;margin-top:4px}
   .legenda-title{font-size:10px;font-weight:700;margin-bottom:6px;color:#9E1B1B;grid-column:1/-1}
-  .rodape-ass{position:fixed;bottom:4mm;left:10mm;right:10mm;display:flex;gap:14px;align-items:stretch;font-family:'Segoe UI',Arial,sans-serif}
+  .rodape-ass{display:flex;gap:14px;align-items:stretch;font-family:'Segoe UI',Arial,sans-serif;margin-top:22px;padding-top:4px}
   .rodape-ass .assina{flex:0 0 42%;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14px}
   .rodape-ass .linha-ass{border-top:1px solid #333;margin-bottom:3px}
   .rodape-ass .nome-ass{font-size:10px;font-weight:700;color:#1a1a18;line-height:1.25}
